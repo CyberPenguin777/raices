@@ -1,0 +1,20 @@
+# Raíces
+
+Raíces ayuda a planear un viaje por las comunidades de Yucatán. El visitante puede explorar experiencias locales y organizar su itinerario en «Mi viaje». Los paquetes ofrecen una alternativa para quienes prefieren partir de una ruta definida.
+
+[Explorar Raíces](https://viva-raices.vercel.app)
+
+## Ejecución local
+
+Instala Node.js y pnpm. Usa `.env.local.example` como referencia para configurar `.env.local` con tus propios valores. Mantén las claves fuera de Git.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Abre [el catálogo](http://localhost:3000/explorar) y selecciona una experiencia. En [Mi viaje](http://localhost:3000/mi-viaje) puedes revisar tu selección antes de iniciar una reserva.
+
+## Métricas de uso
+
+La ruta `/api/metricas` proporciona los datos del [panel externo](sitio-metricas-externo/).
