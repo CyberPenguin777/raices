@@ -19,7 +19,7 @@ Abre [el catálogo](http://localhost:3000/explorar) y selecciona una experiencia
 
 ## Privacidad de las reservas
 
-En una base nueva, ejecuta [el esquema](supabase/schema.sql). Si ya tienes las tablas, despliega primero la nueva ruta de reservas y ejecuta [la migración](supabase/proteger-reservas.sql) en el editor SQL del proyecto. La migración requiere la tabla de métricas.
+En una base nueva, ejecuta [el esquema](supabase/schema.sql). Si ya tienes las tablas, despliega primero la nueva ruta de reservas y ejecuta [la migración](supabase/proteger-reservas.sql) en el editor SQL del proyecto. La migración crea la tabla de métricas si falta.
 
 La consulta por código devuelve únicamente el estado y el código de la reserva. El panel cuenta los eventos sin consultar datos de contacto.
 
