@@ -18,3 +18,10 @@ node_modules
 .DS_Store
 __pycache__/
 *.pyc
+
+# Archivos del sistema
+Thumbs.db
+
+# Cachés y compilados
+*.pyo
+*.class
