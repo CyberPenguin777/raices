@@ -8,6 +8,8 @@ Raíces ayuda a planear un viaje por las comunidades de Yucatán. El visitante p
 | :---: | :---: |
 | [![Fechas del viaje](docs/capturas/explorar.png)](https://viva-raices.vercel.app/explorar) | [![Paquetes turísticos](docs/capturas/paquetes.png)](https://viva-raices.vercel.app/paquetes) |
 
+Viva Raíces se presentó en **Techstars Startup Weekend Yucatán**. Su antecedente fue [ComuniTour](https://github.com/CyberPenguin777/comunitour), un prototipo de turismo comunitario presentado en el Ideatón regional como parte de la preparación para el evento.
+
 ## Ejecución local
 
 Instala Node.js y pnpm. Usa `.env.local.example` como referencia para configurar `.env.local` con tus propios valores. Asigna la URL del proyecto a `SUPABASE_URL` y la clave publicable a `SUPABASE_PUBLISHABLE_KEY`. Configura ambas variables en el servidor antes de desplegar. No uses la clave de servicio ni publiques el archivo local.
