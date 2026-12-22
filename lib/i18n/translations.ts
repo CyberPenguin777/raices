@@ -59,7 +59,7 @@ export const TRANSLATIONS = {
 
     'chat.dates.arrival': 'Llegada',
     'chat.dates.departure': 'Salida',
-    'chat.dates.calendarOpen': '📅 Calendario abierto hasta',
+    'chat.dates.calendarOpen': 'Calendario abierto hasta',
     'chat.dates.futureQuestion': '¿Viajas después? Avísame por correo',
     'chat.dates.closeWaitlist': 'Cerrar aviso',
     'chat.dates.lastMinute': 'Viaje en las próximas 48 horas: Los artesanos preparan materiales frescos con anticipación. Al confirmar tu itinerario, coordinaremos de inmediato para asegurar tu espacio.',
@@ -274,7 +274,7 @@ export const TRANSLATIONS = {
 
     'chat.dates.arrival': 'Arrival',
     'chat.dates.departure': 'Departure',
-    'chat.dates.calendarOpen': '📅 Booking calendar open through',
+    'chat.dates.calendarOpen': 'Booking calendar open through',
     'chat.dates.futureQuestion': 'Traveling later? Notify me by email',
     'chat.dates.closeWaitlist': 'Close notice',
     'chat.dates.lastMinute': 'Trip within the next 48 hours: Local artisans prepare fresh supplies in advance. Once confirmed, we will coordinate immediately to secure your spot.',

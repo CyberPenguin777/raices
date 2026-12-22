@@ -397,8 +397,8 @@ export function ExperienceBuilder() {
                   {!zone && !lodging.trim() && (
                     <p className="text-xs text-muted-foreground">
                       {language === 'en'
-                        ? '💡 Select an area above to get nearby recommendations (if unsure, choose Mérida).'
-                        : '💡 Elige una zona arriba para recomendarte experiencias cercanas (si no estás seguro, puedes elegir Mérida).'}
+                        ? 'Select an area above to get nearby recommendations (if unsure, choose Mérida).'
+                        : 'Elige una zona arriba para recomendarte experiencias cercanas (si no estás seguro, puedes elegir Mérida).'}
                     </p>
                   )}
 

@@ -111,7 +111,7 @@ export function PackageBooking({ pkg }: { pkg: TourPackage }) {
       <div className="flex flex-col gap-2 rounded-2xl border border-border/60 bg-muted/30 p-3 text-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-muted-foreground">
-            📅 {language === 'en' ? 'Calendar open through' : 'Calendario hasta'}{' '}
+            {language === 'en' ? 'Calendar open through' : 'Calendario hasta'}{' '}
             <strong className="text-foreground">{getMaxFutureMonthLabel(MAX_BOOKING_MONTHS_AHEAD, language)}</strong>.
           </span>
           <button

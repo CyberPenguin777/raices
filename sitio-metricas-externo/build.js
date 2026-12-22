@@ -17,7 +17,7 @@ const OUTPUT_SVG_PATH = path.join(__dirname, 'metricas-raices.svg');
 const OUTPUT_PNG_PATH = path.join(__dirname, 'metricas-raices.png');
 
 async function build() {
-  console.log(`📡 Consultando API de métricas: ${API_URL}...`);
+  console.log(`Consultando API de métricas: ${API_URL}...`);
 
   let data;
   try {
@@ -31,9 +31,9 @@ async function build() {
     }
 
     data = await response.json();
-    console.log('✅ Datos obtenidos exitosamente:', data);
+    console.log('Datos obtenidos exitosamente:', data);
   } catch (error) {
-    console.error('❌ Error al consultar la API:', error.message);
+    console.error('Error al consultar la API:', error.message);
     process.exit(1);
   }
 
@@ -66,7 +66,7 @@ async function build() {
       .replace(/\{\{FECHA_ACTUALIZACION\}\}/g, fechaTexto);
 
     fs.writeFileSync(OUTPUT_HTML_PATH, htmlCompilado, 'utf-8');
-    console.log(`🎉 index.html generado con éxito: ${visitantes} visitantes, ${intencionCompra} (${conversion})`);
+    console.log(`index.html generado con éxito: ${visitantes} visitantes, ${intencionCompra} (${conversion})`);
   }
 
   // 2. Inyectar en SVG
@@ -79,12 +79,12 @@ async function build() {
       .replace(/\{\{FECHA_ACTUALIZACION\}\}/g, fechaTexto);
 
     fs.writeFileSync(OUTPUT_SVG_PATH, svgCompilado, 'utf-8');
-    console.log(`🎉 metricas-raices.svg generado con éxito.`);
+    console.log(`metricas-raices.svg generado con éxito.`);
   }
 
   // 3. Generar PNG de alta resolución (2000px) para Canva
   try {
-    console.log(`🖼️  Generando imagen PNG de alta definición para Canva...`);
+    console.log(` Generando imagen PNG de alta definición para Canva...`);
     const tempThumb = path.join(__dirname, 'metricas-raices.svg.png');
     execSync(`qlmanage -t -s 2000 -o "${__dirname}" "${OUTPUT_SVG_PATH}"`, { stdio: 'pipe' });
 
@@ -99,10 +99,10 @@ if bbox:
     cropped.save('${OUTPUT_PNG_PATH}', 'PNG')
 "`);
       fs.unlinkSync(tempThumb);
-      console.log(`✅ metricas-raices.png generado con éxito (2000px retina ready).`);
+      console.log(`metricas-raices.png generado con éxito (2000px retina ready).`);
     }
   } catch (err) {
-    console.warn(`⚠️ Nota: No se pudo generar el PNG automáticamente (${err.message}).`);
+    console.warn(`Nota: No se pudo generar el PNG automáticamente (${err.message}).`);
   }
 }
 
