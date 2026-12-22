@@ -25,3 +25,7 @@ Thumbs.db
 # Cachés y compilados
 *.pyo
 *.class
+
+# Datos de desarrollo local
+.metrics-store.json
+.reviews-store.json

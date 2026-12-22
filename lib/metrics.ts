@@ -49,26 +49,12 @@ export async function getMetrics(): Promise<MetricsData & { tasa_conversion: str
     try {
       // Probar primero con la tabla dedicada metricas_mvp
       const [visitasRes, comprasRes] = await Promise.all([
-        supabase.from('metricas_mvp').select('*', { count: 'exact', head: true }).eq('tipo', 'visita'),
-        supabase.from('metricas_mvp').select('*', { count: 'exact', head: true }).eq('tipo', 'intencion_compra'),
+        supabase.from('metricas_mvp').select('tipo', { count: 'exact', head: true }).eq('tipo', 'visita'),
+        supabase.from('metricas_mvp').select('tipo', { count: 'exact', head: true }).eq('tipo', 'intencion_compra'),
       ])
 
-      let visitantesSupabase = 0
-      let comprasSupabase = 0
-
-      // Si metricas_mvp existe y devuelve un conteo numérico válido
-      if (typeof visitasRes.count === 'number' && typeof comprasRes.count === 'number') {
-        visitantesSupabase = visitasRes.count
-        comprasSupabase = comprasRes.count
-      } else {
-        // Respaldo transparente: si metricas_mvp no existe en Supabase (count es null), leer desde reservaciones
-        const [visitasBackup, comprasBackup] = await Promise.all([
-          supabase.from('reservaciones').select('*', { count: 'exact', head: true }).eq('status', 'visita'),
-          supabase.from('reservaciones').select('*', { count: 'exact', head: true }).in('status', ['intencion_compra', 'confirmada']),
-        ])
-        visitantesSupabase = visitasBackup.count ?? 0
-        comprasSupabase = comprasBackup.count ?? 0
-      }
+      const visitantesSupabase = visitasRes.count ?? 0
+      const comprasSupabase = comprasRes.count ?? 0
 
       // Combinar con base local si existe
       const local = readLocalMetrics()
@@ -112,7 +98,6 @@ export async function recordMetric(
   // Persistir en Supabase de forma permanente
   if (isSupabaseConfigured && supabase) {
     try {
-      // 1. Intentar insertar en la tabla dedicada metricas_mvp
       const { error } = await supabase.from('metricas_mvp').insert([
         {
           tipo,
@@ -121,20 +106,7 @@ export async function recordMetric(
         },
       ])
 
-      // 2. Si la tabla metricas_mvp aún no fue creada en Supabase, guardar como respaldo en reservaciones
-      if (error && error.code === 'PGRST205') {
-        const prefix = tipo === 'visita' ? 'VIS-' : 'INT-'
-        const uniqueCode = prefix + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase()
-        await supabase.from('reservaciones').insert([
-          {
-            code: uniqueCode,
-            total: (typeof metadata?.total === 'number' ? metadata.total : 0),
-            status: tipo === 'visita' ? 'visita' : 'intencion_compra',
-            customer_name: (typeof metadata?.customerName === 'string' ? metadata.customerName : null),
-            customer_email: (typeof metadata?.customerEmail === 'string' ? metadata.customerEmail : null),
-          },
-        ])
-      }
+      if (error) throw error
     } catch (err) {
       console.warn('Error al persistir métrica en Supabase:', err)
     }

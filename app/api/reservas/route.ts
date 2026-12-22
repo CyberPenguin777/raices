@@ -1,15 +1,11 @@
+import { randomBytes, randomUUID } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { supabase, isSupabaseConfigured, type ReservacionPayload } from '@/lib/supabase'
 import { validateDates } from '@/lib/date-validation'
 import { sendReservationConfirmationEmail } from '@/lib/email'
 
 function generateReservationCode(): string {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-  let random = ''
-  for (let i = 0; i < 6; i++) {
-    random += chars.charAt(Math.floor(Math.random() * chars.length))
-  }
-  return `CT-${random}`
+  return 'CT-' + randomBytes(8).toString('hex').toUpperCase()
 }
 
 export async function POST(request: Request) {
@@ -62,11 +58,11 @@ export async function POST(request: Request) {
       )
     }
 
-    const { data, error } = await supabase
+    const id = randomUUID()
+    const createdAt = new Date().toISOString()
+    const { error } = await supabase
       .from('reservaciones')
-      .insert([payload])
-      .select('id, code, created_at')
-      .single()
+      .insert([{ ...payload, id, created_at: createdAt }])
 
     if (error) {
       console.error('Error al insertar en Supabase:', error)
@@ -83,7 +79,7 @@ export async function POST(request: Request) {
       await sendReservationConfirmationEmail({
         email: customer.email.trim(),
         customerName: customer.name,
-        code: data.code,
+        code,
         startDate: state.startDate,
         total: totals.total ?? 0,
       })
@@ -92,9 +88,9 @@ export async function POST(request: Request) {
     return NextResponse.json({
       success: true,
       persisted: true,
-      code: data.code,
-      id: data.id,
-      createdAt: data.created_at,
+      code,
+      id,
+      createdAt,
     })
   } catch (err: unknown) {
     console.error('Error inesperado en /api/reservas:', err)
@@ -127,12 +123,14 @@ export async function GET(request: Request) {
     }
 
     const { data, error } = await supabase
-      .from('reservaciones')
-      .select('*')
-      .eq('code', code.toUpperCase())
-      .single()
+      .rpc('estado_reserva', { codigo: code.trim() })
+      .maybeSingle()
 
-    if (error || !data) {
+    if (error) {
+      return NextResponse.json({ error: 'Consulta no disponible' }, { status: 503 })
+    }
+
+    if (!data) {
       return NextResponse.json(
         { error: 'Reservación no encontrada' },
         { status: 404 }
