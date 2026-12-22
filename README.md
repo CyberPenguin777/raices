@@ -4,6 +4,10 @@ Raíces ayuda a planear un viaje por las comunidades de Yucatán. El visitante p
 
 [Explorar Raíces](https://viva-raices.vercel.app)
 
+| Fechas del viaje | Paquetes turísticos |
+| :---: | :---: |
+| [![Fechas del viaje](docs/capturas/explorar.png)](https://viva-raices.vercel.app/explorar) | [![Paquetes turísticos](docs/capturas/paquetes.png)](https://viva-raices.vercel.app/paquetes) |
+
 ## Ejecución local
 
 Instala Node.js y pnpm. Usa `.env.local.example` como referencia para configurar `.env.local` con tus propios valores. Asigna la URL del proyecto a `SUPABASE_URL` y la clave publicable a `SUPABASE_PUBLISHABLE_KEY`. Configura ambas variables en el servidor antes de desplegar. No uses la clave de servicio ni publiques el archivo local.
