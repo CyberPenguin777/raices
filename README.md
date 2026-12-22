@@ -6,7 +6,9 @@ Raíces ayuda a planear un viaje por las comunidades de Yucatán. El visitante p
 
 ## Ejecución local
 
-Instala Node.js y pnpm. Usa `.env.local.example` como referencia para configurar `.env.local` con tus propios valores. Mantén las claves fuera de Git.
+Instala Node.js y pnpm. Usa `.env.local.example` como referencia para configurar `.env.local` con tus propios valores. Asigna la URL del proyecto a `SUPABASE_URL` y la clave publicable a `SUPABASE_PUBLISHABLE_KEY`. Configura ambas variables en el servidor antes de desplegar. No uses la clave de servicio ni publiques el archivo local.
+
+El catálogo funciona sin conexión a Supabase. Las reservas y la lista de espera requieren acceso a la base de datos. Para enviar correos de confirmación, configura `RESEND_API_KEY` y `EMAIL_FROM`.
 
 ```bash
 pnpm install
@@ -14,6 +16,12 @@ pnpm dev
 ```
 
 Abre [el catálogo](http://localhost:3000/explorar) y selecciona una experiencia. En [Mi viaje](http://localhost:3000/mi-viaje) puedes revisar tu selección antes de iniciar una reserva.
+
+## Privacidad de las reservas
+
+En una base nueva, ejecuta [el esquema](supabase/schema.sql). Si ya tienes las tablas, despliega primero la nueva ruta de reservas y ejecuta [la migración](supabase/proteger-reservas.sql) en el editor SQL del proyecto. La migración requiere la tabla de métricas.
+
+La consulta por código devuelve únicamente el estado y el código de la reserva. El panel cuenta los eventos sin consultar datos de contacto.
 
 ## Métricas de uso
 
