@@ -7,9 +7,21 @@ __v0_jsx-dev-runtime.ts
 .vercel/
 
 # Environment variables
-.env*.local
+.env
+.env.*
+!.env.example
+!.env.*.example
 
 # Common ignores
 node_modules
 .next/
 .DS_Store
+__pycache__/
+*.pyc
+
+# Archivos del sistema
+Thumbs.db
+
+# Cachés y compilados
+*.pyo
+*.class
