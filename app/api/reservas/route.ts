@@ -55,70 +55,52 @@ export async function POST(request: Request) {
       status: 'confirmada',
     }
 
-    // Si Supabase está configurado con credenciales válidas, guardamos en la base de datos
-    if (isSupabaseConfigured && supabase) {
-      const { data, error } = await supabase
-        .from('reservaciones')
-        .insert([payload])
-        .select('id, code, created_at')
-        .single()
-
-      if (error) {
-        console.error('Error al insertar en Supabase:', error)
-        return NextResponse.json(
-          {
-            error: 'No se pudo guardar la reservación en la base de datos',
-            details: error.message,
-          },
-          { status: 500 }
-        )
-      }
-
-      // Si el cliente proporcionó correo, enviamos confirmación desde el servidor
-      if (customer?.email && customer.email.includes('@')) {
-        await sendReservationConfirmationEmail({
-          email: customer.email.trim(),
-          customerName: customer.name,
-          code: data.code,
-          startDate: state.startDate,
-          total: totals.total ?? 0,
-        })
-      }
-
-      return NextResponse.json({
-        success: true,
-        persisted: true,
-        code: data.code,
-        id: data.id,
-        createdAt: data.created_at,
-      })
+    if (!supabase) {
+      return NextResponse.json(
+        { error: 'El servicio no está disponible. Intenta de nuevo más tarde.' },
+        { status: 503 }
+      )
     }
 
-    // Si el cliente proporcionó correo en modo de prueba, también procesamos la notificación
+    const { data, error } = await supabase
+      .from('reservaciones')
+      .insert([payload])
+      .select('id, code, created_at')
+      .single()
+
+    if (error) {
+      console.error('Error al insertar en Supabase:', error)
+      return NextResponse.json(
+        {
+          error: 'No se pudo guardar la reservación en la base de datos',
+        },
+        { status: 500 }
+      )
+    }
+
+    // Si el cliente proporcionó correo, enviamos confirmación desde el servidor
     if (customer?.email && customer.email.includes('@')) {
       await sendReservationConfirmationEmail({
         email: customer.email.trim(),
         customerName: customer.name,
-        code,
+        code: data.code,
         startDate: state.startDate,
         total: totals.total ?? 0,
       })
     }
 
-    // Si aún no se configuran las variables de Supabase en .env.local, devolvemos simulación transparente
     return NextResponse.json({
       success: true,
-      persisted: false,
-      code,
-      warning:
-        'Supabase no está configurado aún en .env.local. La reservación se procesó en modo de prueba.',
+      persisted: true,
+      code: data.code,
+      id: data.id,
+      createdAt: data.created_at,
     })
   } catch (err: unknown) {
     console.error('Error inesperado en /api/reservas:', err)
     return NextResponse.json(
       {
         error: 'Error interno al procesar la reservación',
-        details: err instanceof Error ? err.message : String(err),
       },
       { status: 500 }
     )
@@ -162,7 +144,6 @@ export async function GET(request: Request) {
     return NextResponse.json(
       {
         error: 'Error al consultar la reservación',
-        details: err instanceof Error ? err.message : String(err),
       },
       { status: 500 }
     )

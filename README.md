@@ -6,7 +6,9 @@ Raíces ayuda a planear un viaje por las comunidades de Yucatán. El visitante p
 
 ## Ejecución local
 
-Instala Node.js y pnpm. Usa `.env.local.example` como referencia para configurar `.env.local` con tus propios valores. Mantén las claves fuera de Git.
+Instala Node.js y pnpm. Usa `.env.local.example` como referencia para configurar `.env.local` con tus propios valores. Asigna la URL del proyecto a `SUPABASE_URL` y la clave publicable a `SUPABASE_PUBLISHABLE_KEY`. Configura ambas variables en el servidor antes de desplegar. No uses la clave de servicio ni publiques el archivo local.
+
+El catálogo funciona sin conexión a Supabase. Las reservas y la lista de espera requieren acceso a la base de datos. Para enviar correos de confirmación, configura `RESEND_API_KEY` y `EMAIL_FROM`.
 
 ```bash
 pnpm install

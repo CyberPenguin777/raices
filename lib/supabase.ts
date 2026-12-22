@@ -1,22 +1,13 @@
+import 'server-only'
 import { createClient } from '@supabase/supabase-js'
 
-const DEFAULT_SUPABASE_URL = 'https://dgzlrdxxeofyfaradrat.supabase.co'
-const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_tR4GngidXPXNU2ShlKhvSA_N5tL55H3'
+const url = process.env.SUPABASE_URL?.trim().replace(/\/rest\/v1\/?$/, '').replace(/\/$/, '')
+const key = process.env.SUPABASE_PUBLISHABLE_KEY?.trim()
 
-const rawUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL || DEFAULT_SUPABASE_URL).trim()
-const supabaseUrl = rawUrl.replace(/\/rest\/v1\/?$/, '').replace(/\/$/, '')
-const supabaseAnonKey = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || DEFAULT_SUPABASE_ANON_KEY).trim()
-
-export const isSupabaseConfigured = Boolean(
-  supabaseUrl &&
-  supabaseAnonKey &&
-  supabaseUrl !== 'https://tu-proyecto.supabase.co'
-)
-
-// Cliente para uso en el navegador o en el servidor con clave anónima
-export const supabase = isSupabaseConfigured
-  ? createClient(supabaseUrl, supabaseAnonKey)
+export const supabase = url && key
+  ? createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
   : null
+export const isSupabaseConfigured = supabase !== null
 
 export interface ReservacionPayload {
   code: string

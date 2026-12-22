@@ -15,32 +15,31 @@ export async function POST(request: Request) {
     }
 
     const cleanEmail = email.trim().toLowerCase()
-    let persisted = false
-
-    // Si Supabase está disponible, guardamos en la tabla lista_espera
-    if (isSupabaseConfigured && supabase) {
-      const { error } = await supabase.from('lista_espera').insert([
-        {
-          email: cleanEmail,
-          target_date: targetDate || null,
-          notes: experienceOrPackage
-            ? `Interés en: ${experienceOrPackage}${notes ? ` - ${notes}` : ''}`
-            : notes || null,
-          status: 'pendiente',
-        },
-      ])
-
-      if (error) {
-        console.warn(
-          'Aviso: no se pudo insertar en la tabla lista_espera (puede requerir ejecutar el schema actualizado en Supabase):',
-          error.message
-        )
-      } else {
-        persisted = true
-      }
+    if (!supabase) {
+      return NextResponse.json(
+        { error: 'El servicio no está disponible. Intenta de nuevo más tarde.' },
+        { status: 503 }
+      )
     }
 
-    // Enviar correo de confirmación de registro al cliente desde el servidor
+    const { error } = await supabase.from('lista_espera').insert([
+      {
+        email: cleanEmail,
+        target_date: targetDate || null,
+        notes: experienceOrPackage
+          ? `Interés en: ${experienceOrPackage}${notes ? ` - ${notes}` : ''}`
+          : notes || null,
+        status: 'pendiente',
+      },
+    ])
+
+    if (error) {
+      return NextResponse.json(
+        { error: 'No se pudo guardar la solicitud.' },
+        { status: 500 }
+      )
+    }
+
     await sendWaitlistConfirmationEmail({
       email: cleanEmail,
       targetDate: targetDate || null,
@@ -49,7 +48,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      persisted,
+      persisted: true,
       message: 'Solicitud registrada y confirmación por correo procesada.',
     })
   } catch (err: unknown) {

@@ -14,7 +14,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/context'
-import { Review } from '@/lib/reviews'
+import type { Review } from '@/lib/reviews'
 
 interface ReviewsSectionProps {
   targetId: string
