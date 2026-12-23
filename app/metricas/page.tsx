@@ -73,7 +73,7 @@ export default function MetricasPage() {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-4 w-full pt-5 border-t border-[#e6e0d8]">
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#6b635b] bg-[#faf5ee] px-3 py-1.5 rounded-full border border-[#ebd9c8]">
               <span className="w-2 h-2 rounded-full bg-[#15803d]" />
-              <span>En línea · Datos al día</span>
+              <span>Datos actualizados</span>
             </div>
 
             <button

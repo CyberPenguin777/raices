@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { ExperienceBuilder } from '@/components/chat/experience-builder'
 
 export const metadata: Metadata = {
-  title: 'Armar mi experiencia · Raíces',
+  title: 'Armar mi experiencia en Raíces',
   description: 'Conversa con tu guía Raíces y arma una experiencia auténtica en Yucatán.',
 }
 

@@ -94,7 +94,7 @@ export const EXPERIENCES: Experience[] = [
       'En el patio de una casa comunitaria de Tixkokob, maestras artesanas locales te enseñan a montar el hilo en el bastidor y a tejer los primeros tramos de tu propia hamaca. Tú tejes, ellas guían. Te llevas una pieza pequeña y una historia que contar.',
     includes: ['Materiales para tu pieza', 'Agua de chaya y galletas', 'Guía local en español e inglés'],
     isWorkshop: true,
-    provider: 'Cooperativa de Artesanas · Tixkokob',
+    provider: 'Cooperativa de Artesanas\nTixkokob',
   },
   {
     id: 'ceramica',
@@ -112,7 +112,7 @@ export const EXPERIENCES: Experience[] = [
       'Ticul huele a barro y a leña. En este taller trabajarás con tus manos una pieza de cerámica desde el amasado hasta el decorado, de la mano de maestros alfareros de la comunidad. Tu pieza se hornea después y puedes recogerla o pedir envío.',
     includes: ['Barro y herramientas', 'Horneado de la pieza', 'Bebida tradicional'],
     isWorkshop: true,
-    provider: 'Taller Alfarero Comunitario · Ticul',
+    provider: 'Taller Alfarero Comunitario\nTicul',
   },
   {
     id: 'talabarteria',
@@ -130,7 +130,7 @@ export const EXPERIENCES: Experience[] = [
       'En un taller de tradición con más de 40 años de oficio en los barrios de Mérida, aprenderás a cortar, perforar y coser a mano una pieza pequeña que te llevas puesta. Una mirada honesta a un oficio que sigue vivo en los barrios de Mérida.',
     includes: ['Piel y herrajes', 'Herramientas', 'Grabado con tus iniciales'],
     isWorkshop: true,
-    provider: 'Taller Tradicional de Piel · Mérida',
+    provider: 'Taller Tradicional de Piel\nMérida',
   },
   {
     id: 'punto-cruz',
@@ -148,7 +148,7 @@ export const EXPERIENCES: Experience[] = [
       'Bajo la sombra de un patio en Maní, un grupo de bordadoras te enseña a leer los patrones y bordar tu primer diseño floral. Mientras bordas, escuchas historias del pueblo y del huipil.',
     includes: ['Tela, hilos y bastidor', 'Refresco de frutas', 'Acceso al patio comunitario'],
     isWorkshop: true,
-    provider: 'Colectivo Lool Beh · Maní',
+    provider: 'Colectivo Lool Beh\nManí',
   },
   {
     id: 'antojitos',
@@ -165,7 +165,7 @@ export const EXPERIENCES: Experience[] = [
     description:
       'Empiezas en el mercado eligiendo ingredientes y terminas en una mesa larga comiendo lo que preparaste. Tú tortillas, tú fríes, tú sirves. Aprendes las diferencias entre panucho y salbute y por qué la cebolla morada va con habanero.',
     includes: ['Visita al mercado', 'Todos los ingredientes', 'Comida completa y recetario'],
-    provider: 'Cocina Tradicional Yucateca · Mérida',
+    provider: 'Cocina Tradicional Yucateca\nMérida',
   },
   {
     id: 'recados',
@@ -182,7 +182,7 @@ export const EXPERIENCES: Experience[] = [
     description:
       'En Espita se muelen los recados más famosos del oriente. Aprenderás a tostar achiote, chiles y especias en comal, molerlos y formar tus propias pastas. Te llevas frascos de recado hechos por ti.',
     includes: ['Especias y achiote', 'Frascos para llevar', 'Degustación de cochinita'],
-    provider: 'Molino Tradicional de Especias · Espita',
+    provider: 'Molino Tradicional de Especias\nEspita',
   },
   {
     id: 'cenote-abierto',
@@ -233,7 +233,7 @@ export const EXPERIENCES: Experience[] = [
     description:
       'La Xunán Kab es una abeja sin aguijón que los mayas cuidan desde hace siglos. Visitas el meliponario de una familia en Maní, ayudas a revisar los jobones, aprendes cómo se cosecha la miel y la pruebas junto con productos hechos con ella.',
     includes: ['Visita al meliponario', 'Cosecha guiada', 'Degustación de miel y productos'],
-    provider: 'Meliponario U Najil Kab · Maní',
+    provider: 'Meliponario U Najil Kab\nManí',
   },
   {
     id: 'senderismo',
@@ -342,7 +342,7 @@ export const PACKAGES: TourPackage[] = [
     description:
       'Visita una comunidad del sur de Yucatán y pasa el día con una familia que cuida abejas meliponas desde hace generaciones. Conoces la Xunán Kab, aprendes cómo se cuida y cómo se produce su miel, participas en una cosecha y terminas con una degustación de productos hechos en casa.',
     image: '/images/meliponas.png',
-    durationLabel: '1 día · 7 horas',
+    durationLabel: '1 día\n7 horas',
     location: 'Maní, sur de Yucatán',
     price: 1450,
     activities: [
@@ -372,7 +372,7 @@ export const PACKAGES: TourPackage[] = [
     description:
       'Un día completo en la comunidad de Yaxunah: caminas la selva baja con un guía maya, nadas en el cenote del pueblo y cierras la jornada alrededor de una fogata escuchando leyendas contadas por sus habitantes.',
     image: '/images/fogata.png',
-    durationLabel: '1 día · tarde y noche',
+    durationLabel: '1 día\ntarde y noche',
     location: 'Yaxunah, oriente de Yucatán',
     price: 1150,
     activities: [
@@ -394,7 +394,7 @@ export const PACKAGES: TourPackage[] = [
     description:
       'Una jornada gastronómica en la que participas en todo: eliges ingredientes en el mercado, mueles tu propio recado y preparas antojitos regionales con una familia meridana.',
     image: '/images/antojitos.png',
-    durationLabel: '1 día · 6 horas',
+    durationLabel: '1 día\n6 horas',
     location: 'Mérida',
     price: 1350,
     activities: [
@@ -416,7 +416,7 @@ export const PACKAGES: TourPackage[] = [
     description:
       'Pasa el día entre artesanos: teje los primeros tramos de una hamaca en Tixkokob por la mañana y trabaja la piel con un talabartero de Mérida por la tarde.',
     image: '/images/hamaca.png',
-    durationLabel: '1 día · 6 horas',
+    durationLabel: '1 día\n6 horas',
     location: 'Tixkokob y Mérida',
     price: 1290,
     activities: [

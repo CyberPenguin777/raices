@@ -14,7 +14,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params
   const pkg = getPackageBySlug(slug)
-  return { title: pkg ? `${pkg.name} · Raíces` : 'Paquete · Raíces' }
+  return { title: pkg ? `${pkg.name} en Raíces` : 'Paquete en Raíces' }
 }
 
 export default async function PackageDetailPage({

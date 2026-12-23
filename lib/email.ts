@@ -73,7 +73,7 @@ export async function sendWaitlistConfirmationEmail({
   const dateFormatted = targetDate || 'la fecha que nos indicaste'
   const expLabel = experienceOrPackage ? ` para <strong>${experienceOrPackage}</strong>` : ''
 
-  const subject = `Aviso de disponibilidad recibido · Raíces Yucatán`
+  const subject = `Aviso de disponibilidad recibido en Raíces Yucatán`
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 580px; margin: 0 auto; padding: 24px; color: #1F2937; background-color: #FAFAF8; border-radius: 16px; border: 1px solid #E5E7EB;">
       <div style="text-align: center; margin-bottom: 24px;">
@@ -102,7 +102,7 @@ export async function sendWaitlistConfirmationEmail({
       </div>
 
       <div style="text-align: center; margin-top: 24px; font-size: 12px; color: #9CA3AF;">
-        <p style="margin: 0;">Raíces Yucatán · Conectando viajeros con la sabiduría artesanal</p>
+        <p style="margin: 0;">Raíces Yucatán<br>Conectando viajeros con la sabiduría artesanal</p>
       </div>
     </div>
   `
@@ -132,7 +132,7 @@ export async function sendReservationConfirmationEmail({
   total: number
 }) {
   const name = customerName ? ` ${customerName}` : ''
-  const subject = `Tu reservación está lista (Código: ${code}) · Raíces Yucatán`
+  const subject = `Tu reservación está lista (Código: ${code}) en Raíces Yucatán`
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 580px; margin: 0 auto; padding: 24px; color: #1F2937; background-color: #FAFAF8; border-radius: 16px; border: 1px solid #E5E7EB;">
       <div style="text-align: center; margin-bottom: 24px;">

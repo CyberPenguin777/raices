@@ -55,7 +55,7 @@ export function PackageBooking({ pkg }: { pkg: TourPackage }) {
           <span className="font-serif text-3xl font-semibold">{formatMXN(pkg.price, language)}</span>
           <span className="text-sm text-muted-foreground"> {t('card.perPerson')}</span>
         </p>
-        <span className="text-sm font-semibold text-muted-foreground">{locPkg.durationLabel}</span>
+        <span className="text-sm font-semibold text-muted-foreground"><span className="whitespace-pre-line">{locPkg.durationLabel}</span></span>
       </div>
 
       <label className="flex flex-col gap-1.5 text-sm font-bold">
@@ -168,7 +168,7 @@ export function PackageBooking({ pkg }: { pkg: TourPackage }) {
           <span className="flex items-center gap-2 text-sm font-bold">
             <Bus className="size-4" aria-hidden="true" /> {t('packages.transportIncluded')}
           </span>
-          <span className="text-xs">
+          <span className="whitespace-pre-line text-xs">
             {t('packages.transportDesc').replace('{price}', formatMXN(pkg.transportPrice, language))}
           </span>
         </span>

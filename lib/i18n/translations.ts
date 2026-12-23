@@ -30,7 +30,7 @@ export const TRANSLATIONS = {
     'home.featured.title': 'Experiencias destacadas',
     'home.featured.subtitle': 'Talleres vivos y encuentros auténticos con artesanos yucatecos.',
     'home.featured.viewAll': 'Ver todas las experiencias',
-    'home.footer.summary': 'Raíces · Personas + Comunidad + Cultura + Naturaleza + Gastronomía + Tradición',
+    'home.footer.summary': 'Raíces\nPersonas + Comunidad + Cultura + Naturaleza + Gastronomía + Tradición',
     'home.footer.prototype': 'Prototipo MVP. Precios y disponibilidad simulados.',
 
     // Experience Card & Common
@@ -82,7 +82,7 @@ export const TRANSLATIONS = {
     'packages.subtitle': 'Rutas diseñadas para sumergirte en las tradiciones de Yucatán con todo coordinado.',
     'packages.reserve': 'Reservar paquete',
     'packages.transportIncluded': 'Transporte Raíces',
-    'packages.transportDesc': 'Ida y vuelta desde tu hospedaje · +{price} / persona',
+    'packages.transportDesc': 'Ida y vuelta desde tu hospedaje\n+{price} / persona',
     'packages.simulatedNote': 'Reservación simulada. No se realiza ningún cargo.',
 
     // Booking Flow & Itinerary
@@ -245,7 +245,7 @@ export const TRANSLATIONS = {
     'home.featured.title': 'Featured Experiences',
     'home.featured.subtitle': 'Living workshops and authentic encounters with master Yucatecan artisans.',
     'home.featured.viewAll': 'View all experiences',
-    'home.footer.summary': 'Raíces · People + Community + Culture + Nature + Gastronomy + Tradition',
+    'home.footer.summary': 'Raíces\nPeople + Community + Culture + Nature + Gastronomy + Tradition',
     'home.footer.prototype': 'MVP Prototype. Simulated prices and availability.',
 
     // Experience Card & Common
@@ -297,7 +297,7 @@ export const TRANSLATIONS = {
     'packages.subtitle': 'Thoughtfully designed routes immersing you in Yucatán traditions with everything coordinated.',
     'packages.reserve': 'Book Package',
     'packages.transportIncluded': 'Raíces Transportation',
-    'packages.transportDesc': 'Round-trip from your lodging · +{price} / person',
+    'packages.transportDesc': 'Round-trip from your lodging\n+{price} / person',
     'packages.simulatedNote': 'Simulated booking. No charges will be made.',
 
     // Booking Flow & Itinerary

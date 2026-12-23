@@ -60,7 +60,7 @@ export function TripSummaryBar({ showContinue = true }: { showContinue?: boolean
                   <div className="flex flex-col">
                     <span className="font-semibold leading-snug">{locExp.name}</span>
                     <span className="text-xs text-muted-foreground">
-                      {t('trip.itinerary.day')} {item.day} · {formatMXN(exp.price * state.people, language)}
+                      {t('trip.itinerary.day')} {item.day}<br />{formatMXN(exp.price * state.people, language)}
                     </span>
                   </div>
                   <button
@@ -114,8 +114,8 @@ export function TripSummaryBar({ showContinue = true }: { showContinue?: boolean
         <label className="flex items-center justify-between gap-3 rounded-2xl bg-accent px-3 py-2.5 text-accent-foreground">
           <span className="flex items-center gap-2 text-sm font-bold">
             <Bus className="size-4" aria-hidden="true" />
-            {t('trip.itinerary.transportRaices')}
-            <span className="font-normal">· {formatMXN(TRANSPORT_PRICE_PER_PERSON, language)} / {language === 'en' ? 'guest' : 'persona'} / {language === 'en' ? 'day' : 'día'}</span>
+            <span>{t('trip.itinerary.transportRaices')}
+            <span className="block font-normal">{formatMXN(TRANSPORT_PRICE_PER_PERSON, language)} / {language === 'en' ? 'guest' : 'persona'} / {language === 'en' ? 'day' : 'día'}</span></span>
           </span>
           <Switch
             checked={state.transportEnabled}

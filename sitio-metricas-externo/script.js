@@ -1,5 +1,5 @@
 /**
- * Panel de Métricas MVP · Validación en Campo
+ * Panel de métricas para validación en campo
  * Script para conectar con la API de Raíces y mostrar métricas en tiempo real.
  */
 

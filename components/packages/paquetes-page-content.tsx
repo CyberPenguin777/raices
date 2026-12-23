@@ -53,7 +53,7 @@ export function PaquetesPageContent() {
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="size-4" aria-hidden="true" /> {locFeatured.durationLabel}
+              <Clock className="size-4" aria-hidden="true" /> <span className="whitespace-pre-line">{locFeatured.durationLabel}</span>
             </span>
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="size-4" aria-hidden="true" /> {locFeatured.location}
@@ -114,7 +114,7 @@ export function PaquetesPageContent() {
                   </ul>
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
                     <span className="inline-flex items-center gap-1">
-                      <Clock className="size-3.5" aria-hidden="true" /> {locPkg.durationLabel}
+                      <Clock className="size-3.5" aria-hidden="true" /> <span className="whitespace-pre-line">{locPkg.durationLabel}</span>
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <Bus className="size-3.5" aria-hidden="true" />

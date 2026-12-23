@@ -380,7 +380,7 @@ export function BookingFlow() {
                 </div>
                 <div className="flex flex-1 flex-col">
                   <span className="font-semibold leading-snug">{locPkg.name}</span>
-                  <span className="text-sm text-muted-foreground">{language === 'en' ? 'Package' : 'Paquete'} · {locPkg.durationLabel}</span>
+                  <span className="text-sm text-muted-foreground">{language === 'en' ? 'Package' : 'Paquete'}<br /><span className="whitespace-pre-line">{locPkg.durationLabel}</span></span>
                 </div>
                 <span className="font-semibold">{formatMXN(pkg.price * state.people, language)}</span>
               </li>
@@ -398,7 +398,7 @@ export function BookingFlow() {
                     <span className="font-semibold leading-snug">{locExp.name}</span>
                     <span className="text-sm text-muted-foreground">
                       {language === 'en' ? 'Day' : 'Día'} {item.day}
-                      {state.startDate && ` · ${formatDateShort(addDays(state.startDate, item.day - 1), language)}`} ·{' '}
+                      {state.startDate && <><br />{formatDateShort(addDays(state.startDate, item.day - 1), language)}</>}<br />
                       {formatHour(item.startHour)}
                     </span>
                   </div>
@@ -418,7 +418,7 @@ export function BookingFlow() {
             {totals.transport > 0 ? (
               <span>
                 {t('trip.transportIncluded')}
-                {state.transportEnabled && ` · ${formatMXN(TRANSPORT_PRICE_PER_PERSON, language)} ${language === 'en' ? 'per guest per day' : 'por persona por día'}`}
+                {state.transportEnabled && <><br />{formatMXN(TRANSPORT_PRICE_PER_PERSON, language)} {language === 'en' ? 'per guest per day' : 'por persona por día'}</>}
               </span>
             ) : (
               <span>{t('trip.transportNone')}</span>
@@ -623,7 +623,7 @@ export function BookingFlow() {
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">{language === 'en' ? 'Beneficiary' : 'Beneficiario'}:</span>
-                <span className="font-semibold">Raíces · Turismo Comunitario</span>
+                <span className="font-semibold">Raíces<br />Turismo comunitario</span>
               </div>
             </div>
           )}
@@ -679,7 +679,7 @@ export function BookingFlow() {
             </>
           ) : (
             <>
-              <CreditCard className="size-5" aria-hidden="true" /> {t('pay.completeButton')} · {formatMXN(totals.total, language)}
+              <CreditCard className="size-5" aria-hidden="true" /> <span>{t('pay.completeButton')}<br />{formatMXN(totals.total, language)}</span>
             </>
           )}
         </button>

@@ -64,7 +64,7 @@ export function ExperienceDetailContent({ exp }: { exp: Experience }) {
                 <Clock className="size-4" aria-hidden="true" /> {formatDuration(exp.durationHours, language)}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Users className="size-4" aria-hidden="true" /> {exp.provider}
+                <Users className="size-4" aria-hidden="true" /> <span className="whitespace-pre-line">{exp.provider}</span>
               </span>
             </div>
             <p className="text-lg leading-relaxed text-foreground/85 text-pretty">{locExp.description}</p>

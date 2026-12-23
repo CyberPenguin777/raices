@@ -34,7 +34,7 @@ export function PackageDetailContent({ pkg }: { pkg: TourPackage }) {
             <h1 className="text-3xl font-bold leading-tight text-balance sm:text-4xl md:text-5xl text-foreground">{locPkg.name}</h1>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="size-4" aria-hidden="true" /> {locPkg.durationLabel}
+                <Clock className="size-4" aria-hidden="true" /> <span className="whitespace-pre-line">{locPkg.durationLabel}</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="size-4" aria-hidden="true" /> {locPkg.location}

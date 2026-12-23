@@ -98,7 +98,7 @@ export function ExperienceBuilder() {
       ? (() => {
           const z = ZONES.find((z) => z.id === state.zone)
           const locZ = z ? getLocalizedZone(z, language) : null
-          return `${locZ?.name ?? ''}${state.lodging ? ` · ${state.lodging}` : ''}`
+          return `${locZ?.name ?? ''}${state.lodging ? `\n${state.lodging}` : ''}`
         })()
       : null,
     budget: state.budget
@@ -178,7 +178,7 @@ export function ExperienceBuilder() {
                   >
                     <Pencil className="size-3.5" />
                   </button>
-                  <UserBubble>{answer}</UserBubble>
+                  <UserBubble><span className="whitespace-pre-line">{answer}</span></UserBubble>
                 </div>
               </div>
             )

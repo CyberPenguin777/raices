@@ -62,10 +62,10 @@ export async function GET() {
       Seguimiento en tiempo real de visitantes e intención de compra de <tspan font-weight="700" fill="#3e2719">Raíces</tspan>.
     </text>
 
-    <!-- Barra de Estado: En línea · Datos al día -->
+    <!-- Barra de Estado: Datos actualizados -->
     <rect x="305" y="99" width="150" height="22" rx="11" fill="#faf5ee" stroke="#ebd9c8" stroke-width="1"/>
     <circle cx="320" cy="110" r="3.5" fill="#15803d"/>
-    <text x="380" y="114" fill="#6b635b" font-size="10.5" font-weight="600" class="text-font" text-anchor="middle">En línea · Datos al día</text>
+    <text x="380" y="114" fill="#6b635b" font-size="10.5" font-weight="600" class="text-font" text-anchor="middle">Datos actualizados</text>
   </g>
 
   <!-- Tarjeta 1: Total de visitantes (Azul Cenote) -->

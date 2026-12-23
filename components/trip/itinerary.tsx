@@ -52,10 +52,10 @@ export function Itinerary() {
       <section className="flex flex-col gap-6">
         <header className="flex flex-col gap-2">
           <h1 className="text-3xl font-semibold md:text-4xl">{t('trip.itinerary.title')}</h1>
-          <p className="text-muted-foreground">
+          <p className="whitespace-pre-line text-muted-foreground">
             {state.startDate
-              ? `${language === 'en' ? 'From ' : 'Del '}${formatDateShort(state.startDate, language)} · ${state.people} ${state.people === 1 ? (language === 'en' ? 'guest' : 'persona') : (language === 'en' ? 'guests' : 'personas')}`
-              : `${state.people} ${state.people === 1 ? (language === 'en' ? 'guest' : 'persona') : (language === 'en' ? 'guests' : 'personas')} · ${t('trip.itinerary.dateToConfirm')}`}
+              ? `${language === 'en' ? 'From ' : 'Del '}${formatDateShort(state.startDate, language)}\n${state.people} ${state.people === 1 ? (language === 'en' ? 'guest' : 'persona') : (language === 'en' ? 'guests' : 'personas')}`
+              : `${state.people} ${state.people === 1 ? (language === 'en' ? 'guest' : 'persona') : (language === 'en' ? 'guests' : 'personas')}\n${t('trip.itinerary.dateToConfirm')}`}
           </p>
         </header>
 
@@ -70,7 +70,7 @@ export function Itinerary() {
               </span>
               <h2 className="text-lg font-semibold leading-snug">{locPkg.name}</h2>
               <p className="text-sm text-muted-foreground">
-                {locPkg.durationLabel} · {locPkg.location}
+                <span className="whitespace-pre-line">{locPkg.durationLabel}</span><br />{locPkg.location}
               </p>
               <p className="mt-auto font-bold">{formatMXN(pkg.price * state.people, language)}</p>
             </div>
@@ -122,7 +122,7 @@ export function Itinerary() {
                         <div className="flex flex-1 flex-col gap-1.5">
                           <div className="flex items-center gap-2 text-sm font-bold text-primary">
                             <Clock className="size-4" aria-hidden="true" />
-                            {formatHour(item.startHour)} · {formatDuration(exp.durationHours, language)}
+                            {formatHour(item.startHour)}<br />{formatDuration(exp.durationHours, language)}
                           </div>
                           <h3 className="text-lg font-semibold leading-snug">
                             <Link href={`/experiencias/${exp.slug}`} className="hover:underline">
@@ -173,8 +173,7 @@ export function Itinerary() {
                           <p className="mt-auto pt-1 font-bold">
                             {formatMXN(exp.price * state.people, language)}
                             <span className="text-sm font-normal text-muted-foreground">
-                              {' '}
-                              · {formatMXN(exp.price, language)} × {state.people}
+                              <br />{formatMXN(exp.price, language)} × {state.people}
                             </span>
                           </p>
                         </div>
@@ -224,7 +223,7 @@ export function Itinerary() {
                     </span>
                     <span className="text-xs">
                       {formatMXN(TRANSPORT_PRICE_PER_PERSON, language)} / {language === 'en' ? 'guest' : 'persona'} / {language === 'en' ? 'day' : 'día'}
-                      {state.needsTransport === false && ` · ${t('trip.itinerary.hasOwnTransport')}`}
+                      {state.needsTransport === false && <><br />{t('trip.itinerary.hasOwnTransport')}</>}
                     </span>
                   </span>
                   <Switch

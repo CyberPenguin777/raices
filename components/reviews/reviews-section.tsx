@@ -192,7 +192,7 @@ export function ReviewsSection({ targetId, targetType, targetTitle }: ReviewsSec
               ))}
             </div>
             <span className="text-xs font-medium text-muted-foreground mt-1">
-              {t('reviews.average')} · {t('reviews.basedOn')} {totalCount} {t('reviews.reviewsCount')}
+              {t('reviews.average')}<br />{t('reviews.basedOn')} {totalCount} {t('reviews.reviewsCount')}
             </span>
           </div>
         </div>

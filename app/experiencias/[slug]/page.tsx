@@ -14,7 +14,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params
   const exp = getExperienceBySlug(slug)
-  return { title: exp ? `${exp.name} · Raíces` : 'Experiencia · Raíces' }
+  return { title: exp ? `${exp.name} en Raíces` : 'Experiencia en Raíces' }
 }
 
 export default async function ExperienceDetailPage({
